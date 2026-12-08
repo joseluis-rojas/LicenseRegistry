@@ -1,9 +1,7 @@
 # LicenseRegistry
 
-Public distribution endpoint for signed, pseudonymous license authorization snapshots. No source code, private keys, customer names, email addresses, payment information, device identifiers, clinical data or full licenses are permitted here.
+Distribution of opaque encrypted authorization artifacts only. All files under r/ must have independently random 256-bit lowercase hexadecimal names and a uniform binary length. No product names, customer identifiers, license documents, secrets, private keys, status metadata or source code may be published. Use generic commit messages, never customer or product names. No unencrypted manifests or product lists.
 
-Each product publishes its own signed snapshot under `registry/v1/<ProductId>.json` on main. Clients must pin their own product and verification key, validate the signature, revision, issuance and expiry, and require explicit authorization of their license token. Absence is not authorization. A stale snapshot cannot extend offline access. Public random-derived tokens are pseudonymous, not a guarantee of anonymity; snapshots and their Git history are public.
+Each artifact is encrypted with an independent per-license secret and contains a digitally signed, time-limited authorization. Verification and decryption take place locally in the licensed application. Older authorization cannot extend its signed expiry. Public repository metadata (file count, update times, commit history, and access patterns) remains visible; confidentiality is not anonymity.
 
-No unsigned placeholder manifest is published. No GitHub Actions, GitHub Pages or signing credentials are configured here. The owner must renew signed snapshots before expiration using the separate private LicenseManager. Products with an explicitly signed offline policy do not query this repository.
-
-Current state: empty distribution namespace, not active for any real license.
+No production artifacts or secrets are currently present. No Actions or Pages configured.
